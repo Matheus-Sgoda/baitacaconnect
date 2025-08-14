@@ -1,103 +1,177 @@
 import Image from "next/image";
+import { Button, Input, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div 
+      className="min-h-screen p-8 pb-20"
+      style={{
+        backgroundColor: '#FEFAE0',
+        color: '#2B2B2B'
+      }}
+    >
+      <main className="flex flex-col gap-8 items-center max-w-6xl mx-auto">
+        
+        {/* Logo Next.js */}
+        <div 
+          className="p-6 rounded-lg shadow-lg" 
+          style={{backgroundColor: '#283618'}}
+        >
+          <Image
+            className="dark:invert"
+            src="/next.svg"
+            alt="Next.js logo"
+            width={180}
+            height={38}
+            priority
+          />
         </div>
+        
+        {/* Informações da Paleta */}
+        <div 
+          className="p-6 rounded-lg border-l-4 w-full max-w-4xl" 
+          style={{
+            backgroundColor: 'rgba(96, 108, 56, 0.1)',
+            borderLeftColor: '#606C38'
+          }}
+        >
+          <h1 
+            className="text-2xl font-bold mb-4"
+            style={{color: '#283618'}}
+          >
+            Paleta Mata Atlântica Configurada!
+          </h1>
+          <p className="mb-4" style={{color: '#2B2B2B'}}>
+            Agora você pode usar as seguintes classes Tailwind em todo o projeto:
+          </p>
+          <ul className="space-y-2 text-sm">
+            <li style={{color: '#283618'}} className="font-semibold">
+              text-primary - Verde Escuro (#283618)
+            </li>
+            <li style={{color: '#606C38'}} className="font-semibold">
+              text-secondary - Verde Oliva (#606C38)
+            </li>
+            <li style={{color: '#BC6C25'}} className="font-semibold">
+              text-accent - Laranja Queimado (#BC6C25)
+            </li>
+            <li style={{color: '#2B2B2B'}} className="font-semibold">
+              text-text-main - Cinza Escuro (#2B2B2B)
+            </li>
+            <li 
+              className="px-2 py-1 rounded border font-semibold"
+              style={{
+                backgroundColor: '#FEFAE0',
+                color: '#2B2B2B',
+                borderColor: '#606C38'
+              }}
+            >
+              bg-background - Bege/Areia (#FEFAE0)
+            </li>
+          </ul>
+        </div>
+
+        {/* Demonstração dos componentes UI */}
+        <Card variant="elevated" className="w-full max-w-4xl">
+          <CardHeader>
+            <CardTitle>Componentes UI - Paleta Mata Atlântica</CardTitle>
+            <p style={{color: 'rgba(43, 43, 43, 0.7)'}}>
+              Demonstração dos componentes Button, Input e Card
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Demonstração dos botões */}
+            <div>
+              <h3 
+                className="text-lg font-semibold mb-3"
+                style={{color: '#283618'}}
+              >
+                Botões
+              </h3>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="primary">Primário</Button>
+                <Button variant="secondary">Secundário</Button>
+                <Button variant="accent">Destaque</Button>
+                <Button variant="outline">Outline</Button>
+                <Button variant="ghost">Ghost</Button>
+              </div>
+            </div>
+            
+            {/* Demonstração dos inputs */}
+            <div>
+              <h3 
+                className="text-lg font-semibold mb-3"
+                style={{color: '#283618'}}
+              >
+                Campos de Formulário
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Input 
+                  label="Nome completo" 
+                  placeholder="Digite seu nome"
+                  variant="default"
+                />
+                <Input 
+                  label="Email" 
+                  type="email"
+                  placeholder="seu@email.com"
+                  variant="filled"
+                />
+                <Input 
+                  label="Telefone" 
+                  placeholder="(00) 00000-0000"
+                  variant="outline"
+                  helperText="Incluir DDD"
+                />
+                <Input 
+                  label="Senha" 
+                  type="password"
+                  placeholder="••••••••"
+                  error="Senha deve ter pelo menos 8 caracteres"
+                />
+              </div>
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button variant="primary" className="mr-3">
+              Salvar Exemplo
+            </Button>
+            <Button variant="ghost">
+              Cancelar
+            </Button>
+          </CardFooter>
+        </Card>
+
+        {/* Cards de exemplo */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-4xl">
+          <Card variant="default">
+            <CardHeader>
+              <CardTitle>Card Padrão</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Este é um card com o estilo padrão usando a paleta Mata Atlântica.</p>
+            </CardContent>
+          </Card>
+          
+          <Card variant="filled">
+            <CardHeader>
+              <CardTitle>Card Preenchido</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Card com fundo levemente colorido usando as cores secundárias.</p>
+            </CardContent>
+          </Card>
+          
+          <Card variant="outlined">
+            <CardHeader>
+              <CardTitle>Card Destacado</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p>Card com borda mais marcante para chamar atenção.</p>
+            </CardContent>
+          </Card>
+        </div>
+
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }

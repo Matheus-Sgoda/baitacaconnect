@@ -1,26 +1,26 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Aplicação da paleta Mata Atlântica - Compatível com Tailwind v3.4.17 */
+@layer base {
+  html {
+    background-color: #FEFAE0; /* Bege/Areia - background */
+  }
+  
+  body {
+    background-color: #FEFAE0; /* Bege/Areia - background */
+    color: #2B2B2B; /* Cinza Escuro - text-main */
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Modo escuro opcional */
+@media (prefers-color-scheme: dark) {
+  @layer base {
+    html, body {
+      background-color: #283618; /* Verde escuro para modo escuro */
+      color: #FEFAE0; /* Bege para texto no modo escuro */
+    }
+  }
 }
